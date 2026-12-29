@@ -134,6 +134,9 @@ function handle(msg: any) {
     case 'announcement:new':
       emitEvent('announcement:new');
       break;
+    case 'advertisement:update':
+      emitEvent('advertisement:update');
+      break;
     default:
       break;
   }

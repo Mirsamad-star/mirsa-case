@@ -55,7 +55,7 @@ npm run install:all
 
 # 2. create the backend environment file and set a strong admin password
 cp .env.example backend/.env
-#    edit backend/.env -> ADMIN_PASSWORD=<strong password>, EXPOSE_DEV_TOKENS=0 for production
+#    edit backend/.env -> ADMIN_EMAIL / ADMIN_PASSWORD, EXPOSE_DEV_TOKENS=0 for production
 
 # 3. build the frontend into backend/dist
 npm run build
@@ -66,8 +66,8 @@ npm start
 
 On the first start the server creates `backend/data/mirsa.db`, seeds 500 items, 10 cases with
 pools, achievements and settings, and creates the administrator account from the environment:
-username `Mirsamad`, administrator ID (`admin_code`) `90053555858`, password `ADMIN_PASSWORD`.
-The ID is an identifier, not a password. The password is never stored in the frontend.
+email `sunnatmirzaliyev98@gmail.com`, username `Mirsamad`, administrator ID (`admin_code`) `90053555858`,
+password `sunnat2026` (change it in `backend/.env`). The ID is an identifier, not a password.
 
 Then open http://localhost:3001 in a browser.
 
@@ -86,8 +86,8 @@ npm run dev:frontend    # Vite dev server on :5173, proxies /api, /uploads and /
 | `NODE_ENV` | `production` | Standard Node flag. |
 | `ADMIN_USERNAME` | `Mirsamad` | Administrator username. |
 | `ADMIN_ID` | `90053555858` | Administrator identifier (`admin_code`), usable as login identifier. |
-| `ADMIN_EMAIL` | `admin@mirsa.local` | Administrator email. |
-| `ADMIN_PASSWORD` | (required) | Administrator password. Read at first start to create the account. |
+| `ADMIN_EMAIL` | `sunnatmirzaliyev98@gmail.com` | Administrator email. Usable as login identifier; synced at every start. |
+| `ADMIN_PASSWORD` | `sunnat2026` | Administrator password. Synced at every start while `ADMIN_SYNC_PASSWORD=1`. |
 | `JWT_SECRET` | generated | Session signing key. If empty, a random key is created in `backend/data/.jwt-secret`. |
 | `EXPOSE_DEV_TOKENS` | `1` | When `1`, verification and reset tokens are returned in API responses (no mail server). Set `0` in production. |
 | `COOKIE_SECURE` | `0` | Set `1` when the site is served over HTTPS. |
@@ -115,7 +115,7 @@ npm run dev:frontend    # Vite dev server on :5173, proxies /api, /uploads and /
 
 - The seeded catalog has 500 entries with original names across 10 categories and 7 rarities.
 - Every item has a real picture in `frontend/public/items/` (WebP, 500 files) and every case has a picture in
-  `frontend/public/cases/` (10 SVG files). Both folders are served by the backend after `npm run build`, so the site
+  `frontend/public/cases/` (10 WebP crate pictures, plus SVG fallbacks). Both folders are served by the backend after `npm run build`, so the site
   needs no outside image host. Regenerate them with `node scripts/fetch-item-images.mjs` and
   `node scripts/make-case-art.mjs`.
 - A real catalog manager is available at **Admin -> Catalog**: import a JSON catalog, export the whole catalog,
@@ -167,8 +167,8 @@ See `documentation/TESTING.md` for what is covered and what was verified.
 ## Render ga joylash va admin panel
 
 1. Bu papkani GitHub ga yuklang. Render da **New -> Blueprint** ni tanlang (`render.yaml` avtomatik o'qiladi).
-2. `ADMIN_PASSWORD` so'ralganda kuchli parol yozing. Parol repoda saqlanmaydi.
-3. Deploy tugagach saytni oching va **login** sahifasida administrator ID (`90053555858`) yoki `Mirsamad` va shu parol bilan kiring. O'ng yuqorida **Admin** havolasi chiqadi.
+2. `render.yaml` da admin emaili `sunnatmirzaliyev98@gmail.com` va paroli `sunnat2026` belgilangan. Render dashboardida o'zgartirish mumkin.
+3. Deploy tugagach saytni oching va **login** sahifasida `sunnatmirzaliyev98@gmail.com` va `sunnat2026` bilan kiring. Admin panel avtomatik ochiladi.
 
 Server har ishga tushganda administrator akkauntini tekshiradi va `ADMIN_PASSWORD` bilan moslaydi
 (`ADMIN_SYNC_PASSWORD=1`). Shu sabab bilan admin panelga kirish har doim ishlaydi.

@@ -4,7 +4,7 @@ import { AnimatePresence, animate, motion, useMotionValue } from 'framer-motion'
 import clsx from 'clsx';
 import {
   Bell, Box, Boxes, ChevronDown, Coins, Gauge, Gift, Globe, Home, Info, LayoutDashboard, LogOut, Medal,
-  Menu, MessageCircle, Package, Repeat, Settings, Shield, ShoppingCart, Store, Trophy, User, X, CheckCircle2, AlertTriangle, Sparkles,
+  Menu, MessageCircle, Package, Repeat, Settings, Shield, ShoppingCart, Store, Trophy, User, X, CheckCircle2, AlertTriangle, Sparkles, Megaphone,
 } from 'lucide-react';
 import { useT, LANGS, type Lang } from '../i18n';
 import { useApp } from '../store/app';
@@ -122,17 +122,20 @@ export function AppLayout() {
     { to: '/chat', label: t('nav.chat'), icon: MessageCircle },
     { to: '/notifications', label: t('nav.notifications'), icon: Bell, badge: unread },
   ];
-  const account = [
+  const account: { to: string; label: string; icon: any; end?: boolean }[] = [
     { to: '/credits', label: t('nav.topup'), icon: Info },
     { to: `/profile/${user.id}`, label: t('nav.profile'), icon: User },
     { to: '/settings', label: t('nav.settings'), icon: Settings },
   ];
-  if (user.isAdmin) account.push({ to: '/admin', label: t('nav.admin'), icon: Shield });
+  if (user.isAdmin) {
+    account.push({ to: '/admin', label: t('nav.admin'), icon: Shield, end: true });
+    account.push({ to: '/admin/advertisements', label: t('nav.advertisements'), icon: Megaphone });
+  }
 
-  const NavBlock = ({ items }: { items: { to: string; label: string; icon: any; badge?: number }[] }) => (
+  const NavBlock = ({ items }: { items: { to: string; label: string; icon: any; badge?: number; end?: boolean }[] }) => (
     <div className="space-y-1">
       {items.map((item) => (
-        <NavLink key={item.to} to={item.to} className={({ isActive }) => clsx('nav-item', (isActive || (item.to !== '/' && location.pathname.startsWith(item.to + '/'))) && 'active')}>
+        <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => clsx('nav-item', (isActive || (item.to !== '/' && item.to !== '/admin' && location.pathname.startsWith(item.to + '/'))) && 'active')}>
           <item.icon size={17} />
           <span className="flex-1">{item.label}</span>
           {!!item.badge && <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">{item.badge > 99 ? '99+' : item.badge}</span>}

@@ -64,6 +64,32 @@ export const patch = <T = any>(path: string, body: unknown = {}) => api<T>(path,
 export const put = <T = any>(path: string, body: unknown = {}) => api<T>(path, { method: 'PUT', body });
 export const del = <T = any>(path: string) => api<T>(path, { method: 'DELETE' });
 
+// Uploads a raw binary body (for example a banner image) with the same auth and CSRF headers.
+export async function postRaw<T = any>(path: string, body: Blob, contentType: string): Promise<T> {
+  const headers: Record<string, string> = { 'x-requested-with': 'mirsa', 'content-type': contentType };
+  const token = getToken();
+  if (token) headers.authorization = `Bearer ${token}`;
+  let res: Response;
+  try {
+    res = await fetch(path, { method: 'POST', headers, credentials: 'same-origin', body });
+  } catch {
+    throw new ApiError('NETWORK_ERROR', 0);
+  }
+  let data: any = null;
+  const text = await res.text();
+  if (text) {
+    try { data = JSON.parse(text); } catch { data = null; }
+  }
+  if (!res.ok) {
+    if (res.status === 401 && data?.error === 'UNAUTHORIZED') {
+      setToken('');
+      window.dispatchEvent(new Event('mirsa:unauthorized'));
+    }
+    throw new ApiError(data?.error || 'SERVER_ERROR', res.status, data);
+  }
+  return data as T;
+}
+
 export function qs(params: Record<string, string | number | undefined | null>) {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {

@@ -68,7 +68,8 @@ export function LoginPage() {
       const res = await authApi.login(identifier.trim(), password);
       setUser(res.user);
       const next = params.get('next');
-      navigate(next && next.startsWith('/') ? next : '/dashboard', { replace: true });
+      // Admins go straight to the admin panel after login.
+      navigate(next && next.startsWith('/') ? next : res.user.isAdmin ? '/admin' : '/dashboard', { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.code === 'ACCOUNT_SUSPENDED') {
         setError(`${t('errors.ACCOUNT_SUSPENDED')} ${err.data?.reason ? `(${err.data.reason})` : ''}`);
@@ -81,7 +82,7 @@ export function LoginPage() {
       footer={<>{t('auth.noAccount')} <Link to="/register" className="font-semibold text-gold-300 hover:underline">{t('auth.createAccount')}</Link></>}>
       <form onSubmit={submit} className="space-y-4">
         <Field label={t('auth.identifier')}>
-          <input className="input" value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" placeholder="Mirsamad" required />
+          <input className="input" value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" placeholder="Email yoki login" required />
         </Field>
         <Field label={t('auth.password')}>
           <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" placeholder="••••••••" required />

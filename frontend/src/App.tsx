@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Box } from 'lucide-react';
 import { useApp } from './store/app';
 import { AppLayout, GuestLayout } from './components/Layout';
+import { AdvertisementPopup } from './components/AdvertisementPopup';
 
 const Home = lazy(() => import('./pages/Home').then((m) => ({ default: m.Home })));
 const CreditsPage = lazy(() => import('./pages/Credits').then((m) => ({ default: m.CreditsPage })));
@@ -34,6 +35,7 @@ const AdminItems = lazy(() => import('./pages/admin/AdminItems').then((m) => ({ 
 const AdminCatalog = lazy(() => import('./pages/admin/AdminCatalog').then((m) => ({ default: m.AdminCatalog })));
 const AdminMarket = lazy(() => import('./pages/admin/AdminMarket').then((m) => ({ default: m.AdminMarket })));
 const AdminReports = lazy(() => import('./pages/admin/AdminMarket').then((m) => ({ default: m.AdminReports })));
+const AdminAdvertisements = lazy(() => import('./pages/admin/AdminAdvertisements').then((m) => ({ default: m.AdminAdvertisements })));
 const AdminAnnouncements = lazy(() => import('./pages/admin/AdminSystem').then((m) => ({ default: m.AdminAnnouncements })));
 const AdminSettings = lazy(() => import('./pages/admin/AdminSystem').then((m) => ({ default: m.AdminSettings })));
 const AdminLogs = lazy(() => import('./pages/admin/AdminSystem').then((m) => ({ default: m.AdminLogs })));
@@ -64,7 +66,7 @@ function RequireAuth() {
   // Wait for the session check (/api/auth/me) before redirecting, otherwise a
   // hard refresh on a protected page would bounce a logged-in user to /login.
   if (!ready) return <RouteFallback />;
-  if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname + loc.search }} />;
+  if (!user) return <Navigate to={`/login?next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />;
   return <Outlet />;
 }
 
@@ -113,6 +115,7 @@ export default function App() {
                 <Route path="catalog" element={<AdminCatalog />} />
                 <Route path="market" element={<AdminMarket />} />
                 <Route path="reports" element={<AdminReports />} />
+                <Route path="advertisements" element={<AdminAdvertisements />} />
                 <Route path="announcements" element={<AdminAnnouncements />} />
                 <Route path="settings" element={<AdminSettings />} />
                 <Route path="logs" element={<AdminLogs />} />
@@ -124,6 +127,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      <AdvertisementPopup />
     </>
   );
 }

@@ -6,8 +6,9 @@
   Steam Community economy image host and are stored inside this package. The site does not call that host at
   run time. The pictures belong to Valve Corporation. Use them only if you have the right to do so; replace
   them with your own art before a commercial launch (`node scripts/fetch-item-images.mjs` re-downloads them).
-- `frontend/public/cases/case-<n>.svg` - 10 case pictures drawn for this project
-  (`node scripts/make-case-art.mjs` regenerates them from the case colours in `backend/server/constants.js`).
+- `frontend/public/cases/case-<n>.webp` - 10 photorealistic case crate pictures made for this project. They are the
+  primary case art. `frontend/public/cases/case-<n>.svg` are older flat fallback pictures; `node scripts/make-case-art.mjs`
+  regenerates only those SVG fallbacks from the case colours in `backend/server/constants.js`.
 - `frontend/src/components/ItemIcon.tsx` - original SVG drawings that are used when a picture is missing.
 
 ## Other assets made for this project

@@ -1,6 +1,6 @@
 # Render blueprint for MIRSA CASE (single web service: API + built frontend).
 # 1. Push this folder to GitHub. 2. Render Dashboard -> New -> Blueprint -> pick the repo.
-# 3. Set ADMIN_PASSWORD in the Render dashboard when asked (it is not stored in the repo).
+# 3. ADMIN_EMAIL and ADMIN_PASSWORD are set below; change them in the Render dashboard if needed.
 services:
   - type: web
     name: mirsa-case
@@ -15,15 +15,15 @@ services:
         value: 22.11.0
       - key: NODE_ENV
         value: production
-      # Administrator account. Sign in with ADMIN_ID or ADMIN_USERNAME + ADMIN_PASSWORD.
+      # Administrator account. Sign in with ADMIN_EMAIL or ADMIN_USERNAME + ADMIN_PASSWORD.
       - key: ADMIN_USERNAME
         value: Mirsamad
       - key: ADMIN_ID
         value: "90053555858"
       - key: ADMIN_EMAIL
-        value: admin@mirsa.local
+        value: sunnatmirzaliyev98@gmail.com
       - key: ADMIN_PASSWORD
-        sync: false
+        value: sunnat2026
       # Keep the admin password equal to ADMIN_PASSWORD at every start, so the panel
       # always opens. Set to "0" after you change the password inside the site.
       - key: ADMIN_SYNC_PASSWORD

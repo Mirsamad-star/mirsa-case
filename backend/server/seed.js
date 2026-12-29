@@ -147,7 +147,7 @@ export function seedGameData({ force = false } = {}) {
 export async function ensureAdmin() {
   const username = (process.env.ADMIN_USERNAME || 'Mirsamad').trim();
   const adminId = (process.env.ADMIN_ID || '90053555858').trim();
-  const email = process.env.ADMIN_EMAIL || 'admin@mirsa.local';
+  const email = (process.env.ADMIN_EMAIL || 'sunnatmirzaliyev98@gmail.com').trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
   const sync = process.env.ADMIN_SYNC_PASSWORD !== '0';
   const now = Date.now();
@@ -156,7 +156,7 @@ export async function ensureAdmin() {
   // 1. An existing administrator wins. 2. Otherwise take the account that uses the
   // configured username or administrator ID and promote it to administrator.
   const existing = get("SELECT * FROM users WHERE role = 'admin' ORDER BY id LIMIT 1",)
-    || get('SELECT * FROM users WHERE username = ? COLLATE NOCASE OR admin_code = ? LIMIT 1', username, adminId);
+    || get('SELECT * FROM users WHERE username = ? COLLATE NOCASE OR admin_code = ? OR email = ? COLLATE NOCASE LIMIT 1', username, adminId, email);
 
   if (!existing) {
     if (!password) {
@@ -180,6 +180,15 @@ export async function ensureAdmin() {
   const sets = ['role = ?, is_suspended = 0'];
   const params = ['admin'];
   if (!existing.admin_code) { sets.push('admin_code = ?'); params.push(adminId); }
+  // Keep the administrator email equal to ADMIN_EMAIL at every start.
+  const emailOwner = get('SELECT id FROM users WHERE email = ? COLLATE NOCASE AND id != ?', email, existing.id);
+  if (!email || emailOwner) {
+    console.warn('[seed] ADMIN_EMAIL is empty or already used by another account; the administrator email was not changed.');
+  } else if ((existing.email || '').toLowerCase() !== email) {
+    sets.push('email = ?');
+    params.push(email);
+    console.log('[seed] administrator email synced from ADMIN_EMAIL');
+  }
   if (existing.role !== 'admin') console.log(`[seed] promoted "${existing.username}" to administrator`);
 
   if (password) {

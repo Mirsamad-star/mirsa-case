@@ -3,9 +3,9 @@ import fallbackImages from '../lib/caseImages.json';
 import { RARITY_HEX } from '../lib/constants';
 import type { Rarity } from '../types';
 
-// Real case pictures ship with the site (frontend/public/cases). An admin upload
-// (data/uploads/case-<id>.jpg) wins over it. The last fallback keeps a card filled
-// even when a file is missing.
+// Real case pictures ship with the site (frontend/public/cases/case-<n>.webp). An admin
+// upload (data/uploads/case-<id>.jpg) wins over it. The SVG and remote fallbacks keep a
+// card filled even when a file is missing.
 const CASE_ART_COUNT = 10;
 
 export function CaseArt({ className, uid = 'c' }: { base: string; glow: string; className?: string; uid?: string }) {
@@ -13,9 +13,11 @@ export function CaseArt({ className, uid = 'c' }: { base: string; glow: string; 
   const [step, setStep] = useState(0);
   useEffect(() => { setStep(0); }, [id]);
 
+  const artId = ((id - 1) % CASE_ART_COUNT) + 1;
   const sources = [
     `/uploads/case-${id}.jpg`,
-    `/cases/case-${((id - 1) % CASE_ART_COUNT) + 1}.svg`,
+    `/cases/case-${artId}.webp`,
+    `/cases/case-${artId}.svg`,
     fallbackImages[(id - 1) % fallbackImages.length],
   ];
   const src = sources[Math.min(step, sources.length - 1)];

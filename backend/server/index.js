@@ -18,6 +18,7 @@ import marketRoutes from './routes/market.js';
 import tradeRoutes, { expireTrades } from './routes/trades.js';
 import socialRoutes from './routes/social.js';
 import adminRoutes from './routes/admin.js';
+import { adminAdvertisementsRouter, publicAdvertisementsRouter } from './routes/advertisements.js';
 
 const PORT = Number(process.env.PORT || 3001);
 const app = express();
@@ -65,12 +66,14 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, time: Date.now(), users: get('SELECT COUNT(*) AS c FROM users').c });
 });
 app.use('/api/auth', authRoutes);
+app.use('/api/admin/advertisements', adminAdvertisementsRouter);
 app.use('/api/admin', adminRoutes);
 app.use('/api', economyRoutes);
 app.use('/api', gameRoutes);
 app.use('/api', marketRoutes);
 app.use('/api', tradeRoutes);
 app.use('/api', socialRoutes);
+app.use('/api', publicAdvertisementsRouter);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'NOT_FOUND' }));
 

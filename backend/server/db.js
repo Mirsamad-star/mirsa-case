@@ -261,6 +261,31 @@ CREATE TABLE IF NOT EXISTS announcements (
   created_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS advertisements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  headline TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  banner_url TEXT,
+  banner_mobile_url TEXT,
+  starts_at INTEGER NOT NULL,
+  ends_at INTEGER NOT NULL,
+  currency TEXT NOT NULL DEFAULT 'UZS' CHECK (currency IN ('UZS','USD')),
+  prize1_enabled INTEGER NOT NULL DEFAULT 1 CHECK (prize1_enabled IN (0,1)),
+  prize2_enabled INTEGER NOT NULL DEFAULT 0 CHECK (prize2_enabled IN (0,1)),
+  prize3_enabled INTEGER NOT NULL DEFAULT 0 CHECK (prize3_enabled IN (0,1)),
+  prize1_amount INTEGER NOT NULL DEFAULT 0 CHECK (prize1_amount >= 0),
+  prize2_amount INTEGER NOT NULL DEFAULT 0 CHECK (prize2_amount >= 0),
+  prize3_amount INTEGER NOT NULL DEFAULT 0 CHECK (prize3_amount >= 0),
+  prize_message TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','paused')),
+  created_by INTEGER REFERENCES users(id),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  published_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_advertisements_status ON advertisements(status, starts_at, ends_at);
+
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
@@ -314,8 +339,13 @@ db.exec(SCHEMA);
   if (!cols.includes('image_url')) db.exec('ALTER TABLE items ADD COLUMN image_url TEXT');
   if (!cols.includes('model_url')) db.exec('ALTER TABLE items ADD COLUMN model_url TEXT');
 }
+{
+  const adCols = db.prepare('PRAGMA table_info(advertisements)').all().map((c) => c.name);
+  if (!adCols.includes('banner_mobile_url')) db.exec('ALTER TABLE advertisements ADD COLUMN banner_mobile_url TEXT');
+}
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 fs.mkdirSync(path.join(UPLOADS_DIR, 'items'), { recursive: true });
+fs.mkdirSync(path.join(UPLOADS_DIR, 'advertisements'), { recursive: true });
 
 export function get(sql, ...params) {
   const row = db.prepare(sql).get(...params);

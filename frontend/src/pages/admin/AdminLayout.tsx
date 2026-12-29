@@ -12,6 +12,7 @@ const LINKS = [
   { to: '/admin/catalog', key: 'catalog.title', icon: Images },
   { to: '/admin/market', key: 'admin.market', icon: Store },
   { to: '/admin/reports', key: 'admin.reports', icon: Flag },
+  { to: '/admin/advertisements', key: 'admin.advertisements', icon: Megaphone },
   { to: '/admin/announcements', key: 'admin.announcements', icon: Megaphone },
   { to: '/admin/settings', key: 'admin.settings', icon: Settings },
   { to: '/admin/logs', key: 'admin.logs', icon: FileText },

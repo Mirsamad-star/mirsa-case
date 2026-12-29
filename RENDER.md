@@ -4,15 +4,15 @@
 
 1. Shu papkani (`MIRSA_CASE`) GitHub ga yuklang.
 2. Render da **New -> Blueprint** ni bosing va reponi tanlang. `render.yaml` fayli sozlamalarni o'zi oladi.
-3. Render `ADMIN_PASSWORD` ni so'raydi. Kuchli parol yozing (masalan `MirsaAdmin2026!`). Bu parol repoda saqlanmaydi.
+3. `render.yaml` da admin emaili `sunnatmirzaliyev98@gmail.com` va paroli `sunnat2026` qilib belgilangan. Xohlasangiz, Render dashboardida o'zgartiring.
 4. **Deploy** ni bosing. Build buyrug'i: `npm run install:all && npm run build`, start: `npm start`.
 
 ## 2. Admin panelga kirish
 
 - Saytni oching -> **Kirish** (login).
-- Login maydoniga administrator ID si `90053555858` (yoki `Mirsamad`) ni yozing.
-- Parol: Render da kiritgan `ADMIN_PASSWORD`.
-- Kirgandan keyin o'ng yuqorida **Admin** tugmasi chiqadi. Yoki to'g'ridan-to'g'ri `/admin` ga o'ting.
+- Login maydoniga admin emaili `sunnatmirzaliyev98@gmail.com` ni yozing.
+- Parol: `sunnat2026` (yoki Render dashboardida kiritgan `ADMIN_PASSWORD`).
+- Kirgandan keyin admin panel avtomatik ochiladi. **Admin** havolasi yon menyuda ham chiqadi.
 
 Server har ishga tushganda administrator akkauntini tekshiradi va parolni `ADMIN_PASSWORD` bilan moslaydi.
 Shuning uchun admin panelga kirish har doim ishlaydi. Sayt ichida parolni o'zgartirsangiz,

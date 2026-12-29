@@ -5,7 +5,7 @@
   "description": "MIRSA CASE - virtual CS2-style skin collection, case opening, marketplace and trading platform.",
   "scripts": {
     "all": "node scripts/setup-and-run.mjs",
-    "install:all": "npm --prefix backend install --no-audit --no-fund && npm --prefix frontend install --no-audit --no-fund",
+    "install:all": "npm --prefix backend install --include=dev --no-audit --no-fund && npm --prefix frontend install --include=dev --no-audit --no-fund",
     "build": "npm --prefix frontend run build",
     "start": "npm --prefix backend start",
     "dev:frontend": "npm --prefix frontend run dev",

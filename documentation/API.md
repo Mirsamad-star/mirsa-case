@@ -146,6 +146,10 @@ Connect with the session cookie. Server events: `presence`, `chat:message`, `cha
 | | DELETE | /listings/:id (admin cancel) |
 | Reports | GET | /reports?status=open\|resolved\|dismissed |
 | | POST | /reports/:id/resolve `{status, note}` |
+| Advertisements (public) | GET | /advertisements/active (latest published, started, not ended campaign) |
+| Advertisements (admin) | GET, POST | /admin/advertisements `{title, headline, description?, bannerUrl?, bannerMobileUrl?, startsAt, endsAt, currency, prizes:[{position, enabled, amount}], prizeMessage?, status}` |
+| | POST | /admin/advertisements/banner (raw body, `Content-Type: image/png\|image/jpeg\|image/webp`, max 5 MB) |
+| | GET, PATCH, DELETE | /admin/advertisements/:id (PATCH accepts the fields above and/or `{status}`) |
 | Announcements | GET, POST | /announcements `{title:{uz,ru,en}, body:{uz,ru,en}, active}` |
 | | PATCH, DELETE | /announcements/:id |
 | Settings | GET, PATCH | /settings |

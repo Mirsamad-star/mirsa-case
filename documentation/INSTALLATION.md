@@ -21,8 +21,8 @@ npm start                               # starts API + static frontend on port 3
 PORT=3001
 ADMIN_USERNAME=Mirsamad
 ADMIN_ID=90053555858
-ADMIN_EMAIL=admin@mirsa.local
-ADMIN_PASSWORD=<a strong password you choose>
+ADMIN_EMAIL=sunnatmirzaliyev98@gmail.com
+ADMIN_PASSWORD=sunnat2026
 EXPOSE_DEV_TOKENS=0
 COOKIE_SECURE=0
 ```
@@ -38,7 +38,7 @@ The first start does the following automatically:
 1. `curl http://localhost:3001/api/health` returns `{"ok":true,...}`.
 2. Open `http://localhost:3001` - the landing page loads with 3D hero. The default language is Uzbek.
 3. Register a user - the dashboard opens with 200 credits and the tutorial appears.
-4. Log out, open `/login` and sign in as `Mirsamad` with `ADMIN_PASSWORD`. The admin link appears in the menu.
+4. Open `/login` and sign in as `sunnatmirzaliyev98@gmail.com` with `ADMIN_PASSWORD`. The admin panel opens automatically.
 5. Optional: `npm run test:smoke` and `npm run test:catalog` with the server running (they read `backend/.env`).
 
 ## Verify the packaged installation automatically

@@ -199,6 +199,31 @@ CREATE TABLE reports (
   resolution_note TEXT
 );
 
+CREATE TABLE advertisements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  headline TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  banner_url TEXT,
+  banner_mobile_url TEXT,
+  starts_at INTEGER NOT NULL,
+  ends_at INTEGER NOT NULL,
+  currency TEXT NOT NULL DEFAULT 'UZS' CHECK (currency IN ('UZS','USD')),
+  prize1_enabled INTEGER NOT NULL DEFAULT 1 CHECK (prize1_enabled IN (0,1)),
+  prize2_enabled INTEGER NOT NULL DEFAULT 0 CHECK (prize2_enabled IN (0,1)),
+  prize3_enabled INTEGER NOT NULL DEFAULT 0 CHECK (prize3_enabled IN (0,1)),
+  prize1_amount INTEGER NOT NULL DEFAULT 0 CHECK (prize1_amount >= 0),
+  prize2_amount INTEGER NOT NULL DEFAULT 0 CHECK (prize2_amount >= 0),
+  prize3_amount INTEGER NOT NULL DEFAULT 0 CHECK (prize3_amount >= 0),
+  prize_message TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','paused')),
+  created_by INTEGER REFERENCES users(id),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  published_at INTEGER
+);
+CREATE INDEX idx_advertisements_status ON advertisements(status, starts_at, ends_at);
+
 CREATE TABLE settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL

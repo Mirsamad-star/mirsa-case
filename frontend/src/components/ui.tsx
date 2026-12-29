@@ -105,8 +105,8 @@ export function ErrorBox({ text, onRetry }: { text: string; onRetry?: () => void
 
 // ---------------- Modal ----------------
 
-export function Modal({ open, onClose, title, children, size = 'md', footer }: {
-  open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl'; footer?: ReactNode;
+export function Modal({ open, onClose, title, children, size = 'md', footer, panelClassName }: {
+  open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl'; footer?: ReactNode; panelClassName?: string;
 }) {
   useEffect(() => {
     if (!open) return;
@@ -127,7 +127,7 @@ export function Modal({ open, onClose, title, children, size = 'md', footer }: {
           onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
           <motion.div
-            className={clsx('glass-strong relative w-full rounded-2xl shadow-2xl', widths[size])}
+            className={clsx('glass-strong relative w-full rounded-2xl shadow-2xl', widths[size], panelClassName)}
             initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 340, damping: 30 }}
             role="dialog" aria-modal="true"
