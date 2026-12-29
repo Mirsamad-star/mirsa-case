@@ -1,0 +1,19 @@
+{
+  "name": "mirsa-case",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MIRSA CASE - virtual CS2-style skin collection, case opening, marketplace and trading platform.",
+  "scripts": {
+    "all": "node scripts/setup-and-run.mjs",
+    "install:all": "npm --prefix backend install --no-audit --no-fund && npm --prefix frontend install --no-audit --no-fund",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "seed": "npm --prefix backend run seed",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test:smoke": "npm --prefix backend run test:smoke",
+    "test:catalog": "npm --prefix backend run test:catalog"
+  },
+  "engines": { "node": ">=22.5.0" }
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=MIRSA CASE (API + WebSocket + static frontend)
+After=network.target
+
+[Service]
+Type=simple
+User=mirsa
+Group=mirsa
+WorkingDirectory=/opt/mirsa/MIRSA_CASE/backend
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+# Environment variables are read from /opt/mirsa/MIRSA_CASE/backend/.env
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/mirsa/MIRSA_CASE/backend/data
+
+[Install]
+WantedBy=multi-user.target

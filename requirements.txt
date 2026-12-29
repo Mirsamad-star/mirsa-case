@@ -1,0 +1,16 @@
+# MIRSA CASE runtime requirements
+#
+# The backend is implemented in Node.js (Express + ws + node:sqlite), not in Python.
+# There are no Python packages to install; this file only documents the runtime needs.
+#
+#   Node.js >= 22.5.0   (Node 24 LTS recommended; node:sqlite / DatabaseSync is built in)
+#   npm >= 10
+#
+# Node dependencies are declared in backend/package.json and frontend/package.json:
+#   backend : express, ws, bcryptjs, zod, dotenv, compression, cookie-parser, jsonwebtoken
+#   frontend: react, react-dom, react-router-dom, three, @react-three/fiber, @react-three/drei,
+#             framer-motion, zustand, lucide-react, clsx, tailwindcss, @tailwindcss/vite,
+#             @fontsource/inter, @fontsource/orbitron, @fontsource/rajdhani, vite, typescript
+#
+# Database: SQLite file backend/data/mirsa.db (created automatically). No database server is needed.
+# Optional for production: a reverse proxy with HTTPS (nginx example in deployment/nginx.conf).

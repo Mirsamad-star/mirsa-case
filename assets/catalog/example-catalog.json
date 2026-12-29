@@ -1,0 +1,29 @@
+{
+  "format": "mirsa-catalog",
+  "version": 1,
+  "items": [
+    {
+      "name": "AK-47 | Graphite Ember",
+      "category": "rifle",
+      "rarity": "covert",
+      "quality": "Factory New",
+      "collection": "MIRSA Originals",
+      "description": "Example catalog entry. Replace with your own original or licensed item data.",
+      "baseValue": 1850,
+      "color": "#eb4b4b",
+      "imageUrl": null,
+      "modelUrl": null
+    },
+    {
+      "name": "AWP | Night Rail",
+      "category": "sniper",
+      "rarity": "classified",
+      "quality": "Minimal Wear",
+      "collection": "MIRSA Originals",
+      "description": "Example catalog entry with a relative local image path.",
+      "baseValue": 940,
+      "color": "#d32ce6",
+      "imageUrl": "/uploads/items/example-awp.png"
+    }
+  ]
+}
